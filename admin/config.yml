@@ -1,0 +1,93 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "pages"
+    label: "Pages"
+    files:
+      - name: "home"
+        label: "Home Page"
+        file: "_data/home.json"
+        fields:
+          - { label: "Hero Tagline", name: "hero_tagline", widget: "string", default: "Only 10 Spots Available" }
+          - { label: "Hero Headline Line 1", name: "hero_headline_1", widget: "string", default: "Stop Reacting." }
+          - { label: "Hero Headline Line 2", name: "hero_headline_2", widget: "string", default: "Start Leading." }
+          - { label: "Hero Description", name: "hero_description", widget: "text" }
+          - { label: "Problem Section Title", name: "problem_title", widget: "string" }
+          - { label: "Problem Section Description", name: "problem_description", widget: "text" }
+          - { label: "Solution Section Tagline", name: "solution_tagline", widget: "string" }
+          - { label: "Solution Section Title", name: "solution_title", widget: "string" }
+          - { label: "Solution Section Description", name: "solution_description", widget: "text" }
+          - { label: "Price", name: "price", widget: "string", default: "$1,750" }
+          - { label: "Price Description", name: "price_description", widget: "text" }
+
+      - name: "about"
+        label: "About Page"
+        file: "_data/about.json"
+        fields:
+          - { label: "Page Tagline", name: "page_tagline", widget: "string", default: "Your Coaches" }
+          - { label: "Page Headline", name: "page_headline", widget: "string" }
+          - { label: "Page Description", name: "page_description", widget: "text" }
+          - label: "Tim Reed"
+            name: "tim"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Bio", name: "bio", widget: "markdown" }
+              - { label: "Photo", name: "photo", widget: "image", required: false }
+          - label: "Matt Bradley"
+            name: "matt"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Bio", name: "bio", widget: "markdown" }
+              - { label: "Photo", name: "photo", widget: "image", required: false }
+
+      - name: "apply"
+        label: "Apply Page"
+        file: "_data/apply.json"
+        fields:
+          - { label: "Page Tagline", name: "page_tagline", widget: "string" }
+          - { label: "Page Headline", name: "page_headline", widget: "string" }
+          - { label: "Page Description", name: "page_description", widget: "text" }
+          - { label: "Google Form URL", name: "form_url", widget: "string", required: false, hint: "Paste your Google Form embed URL here" }
+
+      - name: "schedule"
+        label: "Schedule Page"
+        file: "_data/schedule.json"
+        fields:
+          - { label: "Page Tagline", name: "page_tagline", widget: "string" }
+          - { label: "Page Headline", name: "page_headline", widget: "string" }
+          - { label: "Page Description", name: "page_description", widget: "text" }
+          - { label: "Calendar Embed URL", name: "calendar_url", widget: "string", required: false, hint: "Paste your Google Calendar or Calendly embed URL here" }
+
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - name: "general"
+        label: "General Settings"
+        file: "_data/settings.json"
+        fields:
+          - { label: "Site Title", name: "site_title", widget: "string", default: "Fire Time Mastermind" }
+          - { label: "Site Description", name: "site_description", widget: "text" }
+          - { label: "Contact Email", name: "contact_email", widget: "string" }
+          - { label: "Program Price", name: "price", widget: "string", default: "$1,750/month" }
+          - { label: "Available Spots", name: "spots", widget: "number", default: 10 }
+
+  - name: "testimonials"
+    label: "Testimonials"
+    folder: "_data/testimonials"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Quote", name: "quote", widget: "text" }
+      - { label: "Name", name: "name", widget: "string" }
+      - { label: "Company", name: "company", widget: "string" }
+      - { label: "Photo", name: "photo", widget: "image", required: false }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false }

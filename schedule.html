@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedule a Call | Fire Time Mastermind</title>
+  <meta name="description" content="Schedule a discovery call with Tim and Matt to see if the Fire Time Mastermind is right for you.">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Schedule a Call | Fire Time Mastermind">
+  <meta property="og:description" content="Book a time to discuss the Fire Time Mastermind.">
+  <meta property="og:type" content="website">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ember: {
+              50: '#fef7ed',
+              100: '#fdecd3',
+              200: '#fad5a5',
+              300: '#f6b86d',
+              400: '#f19032',
+              500: '#ed7712',
+              600: '#de5b08',
+              700: '#b84309',
+              800: '#93350f',
+              900: '#772d10',
+            },
+            charcoal: {
+              50: '#f6f6f6',
+              100: '#e7e7e7',
+              200: '#d1d1d1',
+              300: '#b0b0b0',
+              400: '#888888',
+              500: '#6d6d6d',
+              600: '#5d5d5d',
+              700: '#4f4f4f',
+              800: '#454545',
+              900: '#1a1a1a',
+              950: '#0d0d0d',
+            },
+            cream: {
+              50: '#fefdfb',
+              100: '#fdf9f3',
+              200: '#faf3e6',
+              300: '#f5e9d4',
+            }
+          },
+          fontFamily: {
+            'display': ['Playfair Display', 'Georgia', 'serif'],
+            'body': ['Source Sans 3', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #ed7712 0%, #f6b86d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .card-glow {
+      box-shadow: 0 0 60px rgba(237, 119, 18, 0.1);
+    }
+    
+    .texture-overlay {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.03;
+    }
+  </style>
+  
+  <!-- Netlify Identity Widget -->
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+<body class="bg-charcoal-950 text-cream-100 font-body">
+  
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-charcoal-950/90 backdrop-blur-md border-b border-charcoal-800">
+    <div class="max-w-6xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between">
+        <a href="/" class="font-display text-xl font-semibold tracking-tight">
+          <span class="text-cream-100">Fire Time</span> <span class="gradient-text">Mastermind</span>
+        </a>
+        
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="/" class="text-cream-200 hover:text-ember-400 transition-colors text-sm font-medium">Home</a>
+          <a href="/about.html" class="text-cream-200 hover:text-ember-400 transition-colors text-sm font-medium">About</a>
+          <a href="/apply.html" class="text-cream-200 hover:text-ember-400 transition-colors text-sm font-medium">Apply</a>
+          <a href="/schedule.html" class="bg-ember-600 text-white px-5 py-2.5 rounded text-sm font-semibold">Schedule a Call</a>
+        </div>
+        
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden text-cream-200 hover:text-ember-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+      
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pt-4 pb-2">
+        <div class="flex flex-col gap-4">
+          <a href="/" class="text-cream-200 hover:text-ember-400 transition-colors text-sm font-medium">Home</a>
+          <a href="/about.html" class="text-cream-200 hover:text-ember-400 transition-colors text-sm font-medium">About</a>
+          <a href="/apply.html" class="text-cream-200 hover:text-ember-400 transition-colors text-sm font-medium">Apply</a>
+          <a href="/schedule.html" class="bg-ember-600 text-white px-5 py-2.5 rounded text-sm font-semibold text-center">Schedule a Call</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="bg-charcoal-950 pt-32 pb-16 relative">
+    <div class="texture-overlay absolute inset-0 pointer-events-none"></div>
+    
+    <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+      <p class="text-ember-400 font-semibold text-sm tracking-widest uppercase mb-4">Let's Talk</p>
+      <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+        Schedule Your <span class="gradient-text">Discovery Call</span>
+      </h1>
+      <p class="text-xl text-charcoal-300 max-w-2xl mx-auto">
+        No pitch. No pressure. Just an honest conversation about where you are, where you want to go, and whether this is the right fit.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="bg-charcoal-900 py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid lg:grid-cols-5 gap-12">
+        
+        <!-- Left Column: What to Expect -->
+        <div class="lg:col-span-2">
+          <h2 class="font-display text-2xl font-bold mb-6">What to Expect</h2>
+          
+          <div class="space-y-6 text-charcoal-300">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-ember-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                <span class="font-bold text-white">30</span>
+              </div>
+              <div>
+                <h3 class="font-semibold text-cream-100 mb-1">30 Minutes</h3>
+                <p class="text-sm">That's all we need. Enough time to have a real conversation without taking over your day.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-ember-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-ember-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-cream-100 mb-1">Your Questions Answered</h3>
+                <p class="text-sm">Bring whatever's on your mind. Program details, logistics, investment—nothing is off limits.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-ember-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-ember-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-cream-100 mb-1">No Hard Sell</h3>
+                <p class="text-sm">We're not going to pressure you. If it's not right, we'll tell you. This has to work for both of us.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-ember-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-ember-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-cream-100 mb-1">Video Call</h3>
+                <p class="text-sm">We'll send you a Zoom link. If you'd prefer phone, just let us know when you book.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mt-10 p-6 bg-charcoal-800/50 border border-charcoal-700 rounded-xl">
+            <h3 class="font-display text-lg font-semibold mb-3">Come Prepared to Share</h3>
+            <ul class="space-y-2 text-sm text-charcoal-300">
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-ember-400 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span>A brief overview of your business</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-ember-400 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span>Your biggest challenge right now</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-ember-400 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span>Where you want to be in 12 months</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <svg class="w-4 h-4 text-ember-400 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <span>Any questions about the program</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        
+        <!-- Right Column: Calendar Embed -->
+        <div class="lg:col-span-3">
+          <div class="bg-charcoal-800/50 border border-charcoal-700 rounded-2xl p-8 card-glow">
+            <h2 class="font-display text-2xl font-bold mb-2">Pick a Time</h2>
+            <p class="text-charcoal-400 mb-8">Select a time that works for you. All times shown in your local timezone.</p>
+            
+            <!-- GOOGLE CALENDAR PLACEHOLDER -->
+            <div class="bg-charcoal-900 border-2 border-dashed border-charcoal-600 rounded-xl p-12 text-center min-h-[500px] flex items-center justify-center">
+              <div>
+                <svg class="w-20 h-20 mx-auto mb-4 text-charcoal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <h3 class="font-display text-xl font-semibold mb-2 text-charcoal-300">Google Calendar Placeholder</h3>
+                <p class="text-charcoal-500 text-sm mb-4">Your booking calendar will be embedded here.</p>
+                <p class="text-charcoal-600 text-xs max-w-md mx-auto">
+                  Replace this div with your Google Calendar Appointment Scheduling embed or Calendly iframe
+                </p>
+                
+                <!-- Example embed code structure:
+                <iframe 
+                  src="https://calendar.google.com/calendar/appointments/schedules/YOUR_SCHEDULE_ID?gv=true" 
+                  width="100%" 
+                  height="600" 
+                  frameborder="0"
+                  class="rounded-lg">
+                </iframe>
+                
+                OR for Calendly:
+                <div class="calendly-inline-widget" data-url="https://calendly.com/YOUR_LINK" style="min-width:320px;height:630px;"></div>
+                <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+                -->
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alternative CTA -->
+  <section class="bg-charcoal-950 py-24">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="font-display text-2xl md:text-3xl font-bold mb-6">
+        Not Ready to Talk Yet?
+      </h2>
+      <p class="text-xl text-charcoal-300 mb-8 max-w-2xl mx-auto">
+        That's okay. Take your time. When you're ready, we'll be here.
+      </p>
+      
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/" class="border border-charcoal-600 hover:border-ember-500 text-cream-200 hover:text-ember-400 px-8 py-4 rounded text-lg font-medium transition-colors">
+          Learn More About the Program
+        </a>
+        <a href="/about.html" class="border border-charcoal-600 hover:border-ember-500 text-cream-200 hover:text-ember-400 px-8 py-4 rounded text-lg font-medium transition-colors">
+          Meet Tim & Matt
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-charcoal-950 border-t border-charcoal-800 py-12">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <p class="font-display text-lg font-semibold mb-1">
+            <span class="text-cream-100">Fire Time</span> <span class="gradient-text">Mastermind</span>
+          </p>
+          <p class="text-charcoal-500 text-sm">A program by Fire Time Media, LLC</p>
+        </div>
+        
+        <div class="flex gap-6 text-sm">
+          <a href="/" class="text-charcoal-400 hover:text-ember-400 transition-colors">Home</a>
+          <a href="/about.html" class="text-charcoal-400 hover:text-ember-400 transition-colors">About</a>
+          <a href="/apply.html" class="text-charcoal-400 hover:text-ember-400 transition-colors">Apply</a>
+          <a href="/schedule.html" class="text-charcoal-400 hover:text-ember-400 transition-colors">Schedule</a>
+        </div>
+        
+        <p class="text-charcoal-600 text-sm">© 2026 Fire Time Media, LLC</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Menu Script -->
+  <script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    
+    // Netlify Identity redirect
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", user => {
+        if (!user) {
+          window.netlifyIdentity.on("login", () => {
+            document.location.href = "/admin/";
+          });
+        }
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply | Fire Time Mastermind</title>
+  <meta name="description" content="Apply for the Fire Time Mastermind—an exclusive 12-month program for established hearth retailers ready to take control of their businesses.">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Apply | Fire Time Mastermind">
+  <meta property="og:description" content="Apply for the Fire Time Mastermind. Only 10 spots available.">
+  <meta property="og:type" content="website">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ember: {
+              50: '#fef7ed',
+              100: '#fdecd3',
+              200: '#fad5a5',
+              300: '#f6b86d',
+              400: '#f19032',
+              500: '#ed7712',
+              600: '#de5b08',
+              700: '#b84309',
+              800: '#93350f',
+              900: '#772d10',
+            },
+            charcoal: {
+              50: '#f6f6f6',
+              100: '#e7e7e7',
+              200: '#d1d1d1',
+              300: '#b0b0b0',
+              400: '#888888',
+              500: '#6d6d6d',
+              600: '#5d5d5d',
+              700: '#4f4f4f',
+              800: '#454545',
+              900: '#1a1a1a',
+              950: '#0d0d0d',
+            },
+            cream: {
+              50: '#fefdfb',
+              100: '#fdf9f3',
+              200: '#faf3e6',
+              300: '#f5e9d4',
+            }
+          },
+          fontFamily: {
+            'display': ['Playfair Display', 'Georgia', 'serif'],
+            'body': ['Source Sans 3', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #ed7712 0%, #f6b86d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .card-glow {
+      box-shadow: 0 0 60px rgba(237, 119, 18, 0.1);
+    }
+    
+    .texture-overlay {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.03;
+    }
+  </style>
+  
+  <!-- Netlify Identity Widget -->
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+<body class="bg-charcoal-950 text-cream-100 font-body">
+  
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-charcoal-950/90 backdrop-blur-md border-b border-charcoal-800">
+    <div class="max-w-6xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between">
+        <a href="/" class="font-display text-xl font-semibold tracking-tight">
+          <span class="text-cream-100">Fire Time</span> <span class="gradient-text">Mastermind</span>
+        </a>
+        
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="/" class="text-cream-200 hover:text-ember-400 transition-colors text-sm font-medium">Home</a>
+          <a href="/about.html" class="text-cream-200 hover:text-ember-400 transition-colors text-sm font-medium">About</a>
+          <a href="/apply.html" class="text-ember-400 text-sm font-medium">Apply</a>
+          <a href="/schedule.html" class="bg-ember-600 hover:bg-ember-500 text-white px-5 py-2.5 rounded text-sm font-semibold transition-colors">Schedule a Call</a>
+        </div>
+        
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="md:hidden text-cream-200 hover:text-ember-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+      
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pt-4 pb-2">
+        <div class="flex flex-col gap-4">
+          <a href="/" class="text-cream-200 hover:text-ember-400 transition-colors text-sm font-medium">Home</a>
+          <a href="/about.html" class="text-cream-200 hover:text-ember-400 transition-colors text-sm font-medium">About</a>
+          <a href="/apply.html" class="text-ember-400 text-sm font-medium">Apply</a>
+          <a href="/schedule.html" class="bg-ember-600 hover:bg-ember-500 text-white px-5 py-2.5 rounded text-sm font-semibold transition-colors text-center">Schedule a Call</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="bg-charcoal-950 pt-32 pb-16 relative">
+    <div class="texture-overlay absolute inset-0 pointer-events-none"></div>
+    
+    <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+      <p class="text-ember-400 font-semibold text-sm tracking-widest uppercase mb-4">2026 Cohort</p>
+      <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+        Apply for the <span class="gradient-text">Mastermind</span>
+      </h1>
+      <p class="text-xl text-charcoal-300 max-w-2xl mx-auto">
+        This isn't for everyone—and that's the point. We're looking for 10 hearth retailers who are ready to do the work and push each other higher.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="bg-charcoal-900 py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid lg:grid-cols-5 gap-12">
+        
+        <!-- Left Column: What We're Looking For -->
+        <div class="lg:col-span-2">
+          <h2 class="font-display text-2xl font-bold mb-6">Who This Is For</h2>
+          
+          <div class="space-y-6 text-charcoal-300">
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-ember-600/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                <svg class="w-4 h-4 text-ember-400" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-cream-100 mb-1">Established Retailers</h3>
+                <p class="text-sm">You've been in business long enough to know what you don't know. You've got a team, a showroom, and customers who trust you.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-ember-600/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                <svg class="w-4 h-4 text-ember-400" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-cream-100 mb-1">Fire Time Consumers</h3>
+                <p class="text-sm">You already know who we are. You've listened to the podcast, read the magazine, or attended a workshop. You're bought in.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-ember-600/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                <svg class="w-4 h-4 text-ember-400" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-cream-100 mb-1">Ready to Commit</h3>
+                <p class="text-sm">This is a 12-month program. Monthly calls. Three in-person events. Real work. If you're looking for a quick fix, this isn't it.</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-4">
+              <div class="w-8 h-8 bg-ember-600/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                <svg class="w-4 h-4 text-ember-400" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-cream-100 mb-1">Willing to Be Open</h3>
+                <p class="text-sm">Masterminds work because members share openly—successes, failures, challenges, numbers. If you're not ready to be vulnerable, this won't work.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mt-10 p-6 bg-charcoal-800/50 border border-charcoal-700 rounded-xl">
+            <h3 class="font-display text-lg font-semibold mb-3">The Investment</h3>
+            <p class="text-3xl font-bold mb-2">$1,750<span class="text-charcoal-400 text-lg font-normal">/month</span></p>
+            <p class="text-charcoal-400 text-sm mb-4">12-month commitment. Cancel with 60 days notice.</p>
+            <ul class="space-y-2 text-sm text-charcoal-300">
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-ember-400" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+                <span>15% off for pay-in-full</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-ember-400" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                </svg>
+                <span>10% off for FTM supporters</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        
+        <!-- Right Column: Application Form -->
+        <div class="lg:col-span-3">
+          <div class="bg-charcoal-800/50 border border-charcoal-700 rounded-2xl p-8 card-glow">
+            <h2 class="font-display text-2xl font-bold mb-2">Application Form</h2>
+            <p class="text-charcoal-400 mb-8">Tell us about yourself and your business. We review every application personally.</p>
+            
+            <!-- GOOGLE FORM PLACEHOLDER -->
+            <div class="bg-charcoal-900 border-2 border-dashed border-charcoal-600 rounded-xl p-12 text-center">
+              <svg class="w-16 h-16 mx-auto mb-4 text-charcoal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+              <h3 class="font-display text-xl font-semibold mb-2 text-charcoal-300">Google Form Placeholder</h3>
+              <p class="text-charcoal-500 text-sm mb-4">Your application form will be embedded here.</p>
+              <p class="text-charcoal-600 text-xs">Replace this div with your Google Form iframe embed code</p>
+              
+              <!-- Example embed code structure:
+              <iframe 
+                src="https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform?embedded=true" 
+                width="100%" 
+                height="800" 
+                frameborder="0" 
+                marginheight="0" 
+                marginwidth="0"
+                class="rounded-lg">
+                Loading…
+              </iframe>
+              -->
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What Happens Next Section -->
+  <section class="bg-charcoal-950 py-24">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="font-display text-3xl font-bold text-center mb-12">What Happens After You Apply</h2>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-ember-600 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="font-display text-2xl font-bold text-white">1</span>
+          </div>
+          <h3 class="font-display text-lg font-semibold mb-2">We Review</h3>
+          <p class="text-charcoal-400 text-sm">Tim and Matt personally review every application. We're looking for fit, not just finances.</p>
+        </div>
+        
+        <div class="text-center">
+          <div class="w-16 h-16 bg-ember-600 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="font-display text-2xl font-bold text-white">2</span>
+          </div>
+          <h3 class="font-display text-lg font-semibold mb-2">We Talk</h3>
+          <p class="text-charcoal-400 text-sm">If it looks like a good fit, we'll schedule a call to discuss your business and answer your questions.</p>
+        </div>
+        
+        <div class="text-center">
+          <div class="w-16 h-16 bg-ember-600 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span class="font-display text-2xl font-bold text-white">3</span>
+          </div>
+          <h3 class="font-display text-lg font-semibold mb-2">We Decide Together</h3>
+          <p class="text-charcoal-400 text-sm">This has to be right for both of us. No pressure. No hard sell. Just honest conversation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="bg-charcoal-900 py-24">
+    <div class="max-w-3xl mx-auto px-6">
+      <h2 class="font-display text-3xl font-bold text-center mb-12">Common Questions</h2>
+      
+      <div class="space-y-6">
+        <div class="bg-charcoal-800/50 border border-charcoal-700 rounded-xl p-6">
+          <h3 class="font-display text-lg font-semibold mb-2">What if I can't make a monthly call?</h3>
+          <p class="text-charcoal-300">Life happens. All calls are recorded, and you'll have access to the replay. That said, the magic of a mastermind is in the live interaction—so we expect members to prioritize attendance.</p>
+        </div>
+        
+        <div class="bg-charcoal-800/50 border border-charcoal-700 rounded-xl p-6">
+          <h3 class="font-display text-lg font-semibold mb-2">Do I have to attend all three in-person events?</h3>
+          <p class="text-charcoal-300">We strongly encourage it. The in-person events are where the deepest connections happen. But we understand that travel isn't always possible—the events aren't mandatory.</p>
+        </div>
+        
+        <div class="bg-charcoal-800/50 border border-charcoal-700 rounded-xl p-6">
+          <h3 class="font-display text-lg font-semibold mb-2">What if my competitor applies?</h3>
+          <p class="text-charcoal-300">We're mindful of market overlap. We won't accept two retailers who directly compete in the same market. That said, the hearth industry is bigger than any one territory—and you'd be surprised how much you can learn from someone across the country.</p>
+        </div>
+        
+        <div class="bg-charcoal-800/50 border border-charcoal-700 rounded-xl p-6">
+          <h3 class="font-display text-lg font-semibold mb-2">Can I cancel if it's not working?</h3>
+          <p class="text-charcoal-300">Yes, with 60 days notice. But here's the truth: masterminds take time to work. The members who get the most out of it are the ones who commit fully and stay engaged through the ups and downs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-charcoal-950 border-t border-charcoal-800 py-12">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <p class="font-display text-lg font-semibold mb-1">
+            <span class="text-cream-100">Fire Time</span> <span class="gradient-text">Mastermind</span>
+          </p>
+          <p class="text-charcoal-500 text-sm">A program by Fire Time Media, LLC</p>
+        </div>
+        
+        <div class="flex gap-6 text-sm">
+          <a href="/" class="text-charcoal-400 hover:text-ember-400 transition-colors">Home</a>
+          <a href="/about.html" class="text-charcoal-400 hover:text-ember-400 transition-colors">About</a>
+          <a href="/apply.html" class="text-charcoal-400 hover:text-ember-400 transition-colors">Apply</a>
+          <a href="/schedule.html" class="text-charcoal-400 hover:text-ember-400 transition-colors">Schedule</a>
+        </div>
+        
+        <p class="text-charcoal-600 text-sm">© 2026 Fire Time Media, LLC</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Menu Script -->
+  <script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    
+    // Netlify Identity redirect
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", user => {
+        if (!user) {
+          window.netlifyIdentity.on("login", () => {
+            document.location.href = "/admin/";
+          });
+        }
+      });
+    }
+  </script>
+</body>
+</html>
